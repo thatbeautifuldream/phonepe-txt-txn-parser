@@ -1,4 +1,4 @@
-export interface Transaction {
+export type TTransaction = {
   ts: string;
   payee: string;
   txn_id: string;
@@ -7,15 +7,16 @@ export interface Transaction {
   kind: string[];
   currency: string;
   amount: number;
+  transaction_type?: 'credit' | 'debit';
 }
 
-export interface ProcessingMeta {
+export type TProcessingMeta = {
   file_type: string;
   original_name: string;
   processing_time_ms: number;
   count: number;
 }
 
-export interface ProcessingResult {
-  records: Transaction[];
+export type TProcessingResult = {
+  records: TTransaction[];
 }

@@ -1,36 +1,28 @@
 "use client";
 
 import React from "react";
-import { useFileProcessor } from '@/hooks/useFileProcessor';
-import { FileUpload } from '@/components/FileUpload';
-import { MetaInfo } from '@/components/MetaInfo';
-import { TransactionTable } from '@/components/TransactionTable';
+import { useTextProcessor } from '@/hooks/use-text-processor';
+import { TextInput } from '@/components/text-input';
+import { MetaInfo } from '@/components/meta-info';
+import { TransactionTable } from '@/components/transaction-table';
+import { Button } from '@/components/ui/button';
 
 export default function Home() {
-  const { transactions, meta, isProcessing, error, processFile, reset } = useFileProcessor();
+  const { transactions, meta, isProcessing, error, processText, reset } = useTextProcessor();
 
   return (
-    <main style={{ padding: "2rem", maxWidth: "1200px", margin: "auto" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "2rem" }}>
-        <h1 style={{ margin: 0 }}>PhonePe Transaction Parser</h1>
+    <main className="container mx-auto max-w-6xl p-8 space-y-6">
+      <div className="flex justify-between items-center">
+        <h1 className="text-3xl font-bold text-foreground">PhonePe Transaction Parser</h1>
         {meta && (
-          <button 
-            onClick={reset} 
-            style={{ 
-              padding: "0.5rem 1rem", 
-              backgroundColor: "#f0f0f0", 
-              border: "1px solid #ccc", 
-              borderRadius: "4px", 
-              cursor: "pointer" 
-            }}
-          >
-            Clear
-          </button>
+          <Button variant="outline" onClick={reset}>
+            Clear All
+          </Button>
         )}
       </div>
       
-      <FileUpload 
-        onFileSelect={processFile} 
+      <TextInput 
+        onTextSubmit={processText} 
         isProcessing={isProcessing} 
         error={error} 
       />

@@ -1,4 +1,4 @@
-export const START_OF_RECORD_MARKER = /^[A-Z][a-z][a-z]\s\d{2},\s20\d{2}$/;
+export const START_OF_RECORD_MARKER = /^[A-Z][a-z][a-z]\s\d{1,2},\s20\d{2}$/;
 export const AMOUNT_MARKER = /[\d]+\.[\d]{2}$/;
 
 export const SUPPORTED_FILE_TYPES = ["text/plain"];
